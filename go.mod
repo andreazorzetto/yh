@@ -1,4 +1,4 @@
-module github.com/andreazorzetto/yh
+module github.com/isindir/yeh
 
 go 1.27
 

@@ -6,11 +6,11 @@
 
 **Status:** ready-for-agent
 
-- [ ] Module path is `github.com/isindir/yeh`; the binary is named `yeh`
-- [ ] All non-`main` code lives under `internal/`; the exported `highlight` package is gone
-- [ ] A single entry point takes arguments, an input reader, output and error writers, an environment lookup and a filesystem root, and returns an exit code; `main` only wires real process values into it
-- [ ] `-h`/`--help` prints usage (flags, file arguments, and a placeholder mention of `split`) and exits 0
-- [ ] `--version` prints a build-time version, falling back to Go build info, and exits 0
-- [ ] The `yh` subcommands `help` and `version` are gone; unknown flags or arguments print usage to stderr and exit non-zero
-- [ ] File arguments are highlighted in order; no argument or `-` reads stdin; an unreadable file reports an error and exits non-zero
-- [ ] The existing `yh` unit-test cases are moved to drive the entry point
+- [x] Module path is `github.com/isindir/yeh`; the binary is named `yeh`
+- [x] All non-`main` code lives under `internal/`; the exported `highlight` package is gone
+- [x] A single entry point takes arguments, an input reader, output and error writers, an environment lookup and a filesystem root, and returns an exit code; `main` only wires real process values into it
+- [x] `-h`/`--help` prints usage (flags, file arguments, and a placeholder mention of `split`) and exits 0
+- [x] `--version` prints a build-time version, falling back to Go build info, and exits 0
+- [x] The `yh` subcommands `help` and `version` are gone; unknown flags or arguments print usage to stderr and exit non-zero
+- [x] File arguments are highlighted in order; no argument or `-` reads stdin; an unreadable file reports an error and exits non-zero
+- [x] The existing `yh` unit-test cases are moved to drive the entry point

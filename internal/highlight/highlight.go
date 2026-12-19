@@ -25,11 +25,6 @@ func Highlight(r io.Reader) (string, error) {
 			break
 		}
 
-		// Check for errors during Stdin read
-		if err := scanner.Err(); err != nil {
-			return "", err
-		}
-
 		// Drink the juice
 		l := yamlLine{raw: scanner.Text()}
 
@@ -91,6 +86,9 @@ func Highlight(r io.Reader) (string, error) {
 			fmt.Println(l.raw)
 		}
 
+	}
+	if err := scanner.Err(); err != nil {
+		return "", err
 	}
 
 	return buf.String(), nil
