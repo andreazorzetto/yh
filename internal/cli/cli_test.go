@@ -3,6 +3,7 @@ package cli_test
 import (
 	"bytes"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -145,6 +146,18 @@ func TestHighlightsLinesLongerThan64KiB(t *testing.T) {
 	got := run(t, "a: "+long+"\nb: y\n")
 
 	assertOutput(t, got, styled("⟦key|a⟧: ⟦str|"+long+"⟧\n⟦key|b⟧: ⟦str|y⟧\n"))
+}
+
+func TestSyntaxErrorsAreNotLookedForInMappingsTooLargeToParseInLinearTime(t *testing.T) {
+	var input, want strings.Builder
+	for i := range 50_000 {
+		fmt.Fprintf(&input, "k%d: v\n", i)
+		fmt.Fprintf(&want, "⟦key|k%d⟧: ⟦str|v⟧\n", i)
+	}
+	input.WriteString("a: b: c\n")
+	want.WriteString("⟦key|a⟧: ⟦key|b⟧: ⟦str|c⟧\n")
+
+	assertOutput(t, run(t, input.String()), styled(want.String()))
 }
 
 func TestReadErrorReportsAndFails(t *testing.T) {

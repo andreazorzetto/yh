@@ -35,14 +35,19 @@ func TestHighlighting(t *testing.T) {
 		},
 		{
 			name:  "a line reading EOF is ordinary content",
-			input: "- a\n- EOF\nEOF\n- b\n",
-			want:  "- ⟦str|a⟧\n- ⟦str|EOF⟧\n⟦str|EOF⟧\n- ⟦str|b⟧\n",
+			input: "- a\n- EOF\n---\nEOF\n---\n- b\n",
+			want:  "- ⟦str|a⟧\n- ⟦str|EOF⟧\n⟦doc|---⟧\n⟦str|EOF⟧\n⟦doc|---⟧\n- ⟦str|b⟧\n",
 		},
 		{
 			name:  "numbers in every notation",
 			input: "- 42\n- -7\n- 3.14\n- 6.02e+23\n- 0x1F\n- 0o17\n- 0b101\n- .inf\n- -.Inf\n- .nan\n",
 			want: "- ⟦blue|42⟧\n- ⟦blue|-7⟧\n- ⟦blue|3.14⟧\n- ⟦blue|6.02e+23⟧\n- ⟦blue|0x1F⟧\n" +
 				"- ⟦blue|0o17⟧\n- ⟦blue|0b101⟧\n- ⟦blue|.inf⟧\n- ⟦blue|-.Inf⟧\n- ⟦blue|.nan⟧\n",
+		},
+		{
+			name:  "YAML 1.2 floats the lexer leaves as strings",
+			input: "- 1e3\n- -1E-3\n- +.5e+2\n",
+			want:  "- ⟦blue|1e3⟧\n- ⟦blue|-1E-3⟧\n- ⟦blue|+.5e+2⟧\n",
 		},
 		{
 			name:  "bools and nulls",
@@ -53,6 +58,22 @@ func TestHighlighting(t *testing.T) {
 			name:  "strings that only look like other things",
 			input: "- 127.0.0.1\n- yes\n- \"42\"\n- 'true'\n- 1.2.3\n",
 			want:  "- ⟦str|127.0.0.1⟧\n- ⟦str|yes⟧\n- ⟦str|\"42\"⟧\n- ⟦str|'true'⟧\n- ⟦str|1.2.3⟧\n",
+		},
+		{
+			name:  "quoted strings with escapes",
+			input: "a: \"tab\\there\\u0009\"\nb: \"\\x41 \\U0001F600 \\N \\\" \\\\\"\nc: 'it''s'\nd: x\n",
+			want: "⟦key|a⟧: ⟦str|\"tab\\there\\u0009\"⟧\n⟦key|b⟧: ⟦str|\"\\x41 \\U0001F600 \\N \\\" \\\\\"⟧\n" +
+				"⟦key|c⟧: ⟦str|'it''s'⟧\n⟦key|d⟧: ⟦str|x⟧\n",
+		},
+		{
+			name:  "invalid UTF-8 inside a value",
+			input: "a: x\xffy\nb: c\n",
+			want:  "⟦key|a⟧: ⟦str|x\xffy⟧\n⟦key|b⟧: ⟦str|c⟧\n",
+		},
+		{
+			name:  "a byte order mark stays outside styles",
+			input: "\ufeffa: b\n",
+			want:  "\ufeff⟦key|a⟧: ⟦str|b⟧\n",
 		},
 		{
 			name:  "keys of every kind",
@@ -78,8 +99,8 @@ func TestHighlighting(t *testing.T) {
 		},
 		{
 			name:  "bare anchor and alias indicators style only themselves",
-			input: "a: *\nb: &\n- x\n",
-			want:  "⟦key|a⟧: ⟦cyan|*⟧\n⟦key|b⟧: ⟦cyan|&⟧\n- ⟦str|x⟧\n",
+			input: "a: &\n  b\nc: *\nd: e\n",
+			want:  "⟦key|a⟧: ⟦cyan|&⟧\n  ⟦str|b⟧\n⟦key|c⟧: ⟦invalid|*⟧\n⟦key|d⟧: ⟦str|e⟧\n",
 		},
 		{
 			name:  "tags",
@@ -93,8 +114,8 @@ func TestHighlighting(t *testing.T) {
 		},
 		{
 			name:  "folded block scalar with a comment on its header",
-			input: "f: >+ # c\n  folded\n  text\n- x\n",
-			want:  "⟦key|f⟧: >+ ⟦comment|# c⟧\n  ⟦block|folded⟧\n  ⟦block|text⟧\n- ⟦str|x⟧\n",
+			input: "f: >+ # c\n  folded\n  text\ng: x\n",
+			want:  "⟦key|f⟧: >+ ⟦comment|# c⟧\n  ⟦block|folded⟧\n  ⟦block|text⟧\n⟦key|g⟧: ⟦str|x⟧\n",
 		},
 		{
 			name:  "empty block scalar",
@@ -113,9 +134,44 @@ func TestHighlighting(t *testing.T) {
 			want:  "⟦key|a⟧: ⟦invalid|\"unterminated⟧\n⟦invalid|b: c⟧\n",
 		},
 		{
+			name:  "a mapping value where none is allowed is invalid to the end of the line",
+			input: "a: b: c\nd: e\n",
+			want:  "⟦key|a⟧: ⟦invalid|b:⟧ ⟦invalid|c⟧\n⟦key|d⟧: ⟦str|e⟧\n",
+		},
+		{
+			name:  "tab indentation is invalid",
+			input: "tabbed:\n\tindented: x\n",
+			want:  "⟦key|tabbed⟧:\n\t⟦invalid|indented:⟧ ⟦invalid|x⟧\n",
+		},
+		{
+			name:  "a duplicate key is invalid",
+			input: "a: 1\na: 2\n",
+			want:  "⟦key|a⟧: ⟦blue|1⟧\n⟦invalid|a:⟧ ⟦invalid|2⟧\n",
+		},
+		{
+			name:  "an unclosed flow sequence is invalid",
+			input: "key: [unclosed\n",
+			want:  "⟦key|key⟧: ⟦invalid|[unclosed⟧\n",
+		},
+		{
+			name:  "the first syntax error is flagged in a later document",
+			input: "a: 1\n---\nb: c: d\n",
+			want:  "⟦key|a⟧: ⟦blue|1⟧\n⟦doc|---⟧\n⟦key|b⟧: ⟦invalid|c:⟧ ⟦invalid|d⟧\n",
+		},
+		{
+			name:  "only the last line of a multi-line implicit key is a key",
+			input: "a: something --\n  b: c\n",
+			want:  "⟦key|a⟧: ⟦invalid|something --⟧\n  ⟦key|b⟧: ⟦str|c⟧\n",
+		},
+		{
+			name:  "flow collections as keys are invalid",
+			input: "- [a, b]: c\n- {x: y}: z\n",
+			want:  "- [⟦str|a⟧, ⟦str|b⟧]⟦invalid|:⟧ ⟦invalid|c⟧\n- {⟦key|x⟧: ⟦str|y⟧}: ⟦str|z⟧\n",
+		},
+		{
 			name:  "reserved indicators are invalid",
 			input: "a: @x\nb: `y\n",
-			want:  "⟦key|a⟧: ⟦invalid|@⟧⟦str|x⟧\n⟦key|b⟧: ⟦invalid|`⟧⟦str|y⟧\n",
+			want:  "⟦key|a⟧: ⟦invalid|@x⟧\n⟦key|b⟧: ⟦invalid|`⟧⟦str|y⟧\n",
 		},
 		{
 			name:  "indicators are unstyled",

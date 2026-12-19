@@ -41,5 +41,5 @@
 ⟦key|a⟧: ⟦str|something >⟧
   ⟦str|text⟧
 ⟦doc|---⟧
-⟦key|a⟧: ⟦key|something --⟧
+⟦key|a⟧: ⟦invalid|something --⟧
   ⟦key|b⟧: ⟦str|c⟧

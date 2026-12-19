@@ -33,7 +33,7 @@ func FuzzHighlighting(f *testing.F) {
 		}
 		for _, span := range styledSpan.FindAllStringSubmatch(got.stdout, -1) {
 			text := span[1]
-			if text == "" || strings.ContainsAny(text, "\r\n") || strings.Trim(text, " \t") != text {
+			if text == "" || strings.ContainsAny(text, "\r\n") || strings.Trim(text, " \t\ufeff") != text {
 				t.Fatalf("style wraps %q, want visible text only", text)
 			}
 		}

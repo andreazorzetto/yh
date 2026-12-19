@@ -1,5 +1,5 @@
 ⟦key|valid⟧: ⟦str|start⟧
-⟦key|reserved⟧: ⟦invalid|@⟧⟦str|handle⟧
+⟦key|reserved⟧: ⟦invalid|@handle⟧
 ⟦key|backtick⟧: ⟦invalid|`⟧⟦str|cmd`⟧
 ⟦key|tabbed⟧:
 	⟦key|indented⟧: ⟦str|with a tab⟧

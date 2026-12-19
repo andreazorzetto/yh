@@ -10,4 +10,6 @@
 
 ## Consequences
 
+The lexer does not see structural errors such as tab indentation, nested implicit keys, unclosed flow collections or duplicate keys. So we also run goccy's parser over the tokens, only to find where the first syntax error in the stream is; output is still drawn from the tokens, and everything from that token to the end of its line is styled invalid. The parser takes time quadratic in a mapping's keys, so it is skipped when any one mapping has more than 10,000 keys. It also wrongly rejects flow collections as keys and a second directive before a document. We ignore the directive error and accept that flow keys are styled invalid.
+
 Lexer bugs become our bugs. A panic during highlighting falls back to printing the input unstyled with a warning on stderr, and a fuzz test guards fidelity and freedom from panics.
