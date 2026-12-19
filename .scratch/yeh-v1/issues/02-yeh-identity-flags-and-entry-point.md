@@ -4,7 +4,7 @@
 
 **Blocked by:** 01 (Pinned toolchain and CI)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [x] Module path is `github.com/isindir/yeh`; the binary is named `yeh`
 - [x] All non-`main` code lives under `internal/`; the exported `highlight` package is gone
