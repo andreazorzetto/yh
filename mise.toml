@@ -1,0 +1,23 @@
+min_version = "2026.12.2"
+
+[tools]
+go = "1.27.5"
+golangci-lint = "2.16.0"
+goreleaser = "2.20.6"
+"go:golang.org/x/vuln/cmd/govulncheck" = "1.11.0"
+
+[tasks.test]
+description = "Run the test suite with the race detector"
+run = "go test -race ./..."
+
+[tasks.lint]
+description = "Run golangci-lint (linters and formatters)"
+run = "golangci-lint run"
+
+[tasks.vuln]
+description = "Scan the module and toolchain for known vulnerabilities"
+run = "govulncheck ./..."
+
+[tasks.build]
+description = "Build the binary into bin/"
+run = "go build -o bin/ ."

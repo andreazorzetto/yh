@@ -25,7 +25,7 @@ func TestIsKeyValue(t *testing.T) {
 		t.Errorf("Expected True but got %v - '%v%v'", l.isKeyValue(), l.key, l.value)
 	}
 
-	//Malformed line
+	// Malformed line
 	l = yamlLine{raw: "serviceAccount:hashicorp-consul-server"}
 	if l.isKeyValue() != false {
 		t.Errorf("Expected False but got %v - %v%v", l.isKeyValue(), l.key, l.value)
@@ -62,7 +62,6 @@ func TestIsComment(t *testing.T) {
 	if l.isComment() != false {
 		t.Errorf("Expected false but got %v", l.isComment())
 	}
-
 }
 
 func TestValueIsBoolean(t *testing.T) {
@@ -85,7 +84,6 @@ func TestValueIsBoolean(t *testing.T) {
 	if l.valueIsBoolean() != false {
 		t.Errorf("Expected false but got %v", l.valueIsBoolean())
 	}
-
 }
 
 func TestValueIsNumberOrIP(t *testing.T) {
@@ -108,7 +106,6 @@ func TestValueIsNumberOrIP(t *testing.T) {
 	if l.valueIsNumberOrIP() != false {
 		t.Errorf("Expected false but got %v", l.valueIsNumberOrIP())
 	}
-
 }
 
 func TestIsEmptyLine(t *testing.T) {
@@ -133,7 +130,6 @@ func TestIsEmptyLine(t *testing.T) {
 	if l.isEmptyLine() != false {
 		t.Errorf("Expected false but got %v", l.isEmptyLine())
 	}
-
 }
 
 func TestIsElementOfList(t *testing.T) {
@@ -163,7 +159,6 @@ func TestIsElementOfList(t *testing.T) {
 	//if l.isElementOfList() != false {
 	//	t.Errorf("Expected false but got %v", l.isElementOfList())
 	//}
-
 }
 
 func TestIndentationSapces(t *testing.T) {
@@ -184,7 +179,6 @@ func TestIndentationSapces(t *testing.T) {
 	if l.indentationSpaces() != 0 {
 		t.Errorf("Expected 0 but got %v", l.indentationSpaces())
 	}
-
 }
 
 func TestValueContainsChompingIndicator(t *testing.T) {
@@ -208,7 +202,6 @@ func TestValueContainsChompingIndicator(t *testing.T) {
 	if l.valueContainsChompingIndicator() != false {
 		t.Errorf("Expected false but got %v", l.valueContainsChompingIndicator())
 	}
-
 }
 
 func TestIsURL(t *testing.T) {

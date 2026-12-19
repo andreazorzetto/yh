@@ -16,7 +16,6 @@ func (l *yamlLine) isKeyValue() bool {
 		// It's a URL not k/v
 
 		return false
-
 	} else if strings.Contains(l.raw, ":") {
 		// Contains the separator but it might not be a k/v
 
@@ -30,7 +29,7 @@ func (l *yamlLine) isKeyValue() bool {
 			*/
 
 			l.key = t[0]
-			l.value = strings.TrimSpace(strings.Join(t[1:len(t)], ":"))
+			l.value = strings.TrimSpace(strings.Join(t[1:], ":"))
 			return true
 
 		} else if len(t) > 2 && (strings.HasPrefix(t[len(t)-1], " ") || len(t[len(t)-1]) == 0) {
@@ -48,7 +47,6 @@ func (l *yamlLine) isKeyValue() bool {
 		}
 	}
 	return false
-
 }
 
 func (l yamlLine) isComment() bool {
@@ -77,24 +75,15 @@ func (l yamlLine) valueIsNumberOrIP() bool {
 }
 
 func (l yamlLine) isEmptyLine() bool {
-	if len(strings.TrimSpace(l.raw)) > 0 {
-		return false
-	}
-	return true
+	return len(strings.TrimSpace(l.raw)) == 0
 }
 
 func (l yamlLine) isElementOfList() bool {
-	if string(strings.TrimSpace(l.raw)[0]) == "-" {
-		return true
-	}
-	return false
+	return string(strings.TrimSpace(l.raw)[0]) == "-"
 }
 
 func (l yamlLine) isUrl() bool {
-	if strings.Contains(l.raw, "://") {
-		return true
-	}
-	return false
+	return strings.Contains(l.raw, "://")
 }
 
 func (l yamlLine) indentationSpaces() int {

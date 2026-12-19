@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	. "github.com/logrusorgru/aurora"
+	"github.com/logrusorgru/aurora"
 )
 
 func Highlight(r io.Reader) (string, error) {
@@ -36,7 +36,6 @@ func Highlight(r io.Reader) (string, error) {
 		if foundChompingIndicator && (l.indentationSpaces() > indentationSpacesBeforeComment) {
 			// Found multiline comment or configmap, not treated as YAML at all
 			buf.WriteString(multiline(l))
-
 		} else if l.isKeyValue() {
 			// This is a valid YAML key: value line. Key and value are returned in l
 
@@ -46,11 +45,9 @@ func Highlight(r io.Reader) (string, error) {
 			} else if l.valueIsNumberOrIP() {
 				// The value is a number or an IP address x.x.x.x
 				buf.WriteString(keyNumberOrIP(l))
-
 			} else if l.valueIsBoolean() {
 				// The value is boolean true or false
 				buf.WriteString(keyBool(l))
-
 			} else {
 				// The is a normal key/value line
 				buf.WriteString(keyValue(l))
@@ -100,32 +97,33 @@ func Highlight(r io.Reader) (string, error) {
 }
 
 func keyValue(l yamlLine) string {
-	return fmt.Sprintf("%v: %v\n", BrightRed(l.key), Yellow(l.value))
+	return fmt.Sprintf("%v: %v\n", aurora.BrightRed(l.key), aurora.Yellow(l.value))
 }
 
 func keyNumberOrIP(l yamlLine) string {
-	return fmt.Sprintf("%v: %v\n", BrightRed(l.key), Blue(l.value))
+	return fmt.Sprintf("%v: %v\n", aurora.BrightRed(l.key), aurora.Blue(l.value))
 }
 
 func keyBool(l yamlLine) string {
-	return fmt.Sprintf("%v: %v\n", BrightRed(l.key), Blue(l.value))
+	return fmt.Sprintf("%v: %v\n", aurora.BrightRed(l.key), aurora.Blue(l.value))
 }
 
 func comment(l yamlLine) string {
-	return fmt.Sprintf("%v %v\n", Gray(13, l.key), Gray(13, l.value))
+	return fmt.Sprintf("%v %v\n", aurora.Gray(13, l.key), aurora.Gray(13, l.value))
 }
 
 func listElement(l yamlLine) string {
-	return fmt.Sprintf("%v\n", Yellow(l.raw))
+	return fmt.Sprintf("%v\n", aurora.Yellow(l.raw))
 }
 
 func invalidLine(l yamlLine) string {
-	return fmt.Sprintf("%v\n", Black(l.raw).BgBrightRed())
+	return fmt.Sprintf("%v\n", aurora.Black(l.raw).BgBrightRed())
 }
 
 func multiline(l yamlLine) string {
-	return fmt.Sprintf("%v\n", Gray(20-1, l.raw))
+	return fmt.Sprintf("%v\n", aurora.Gray(20-1, l.raw))
 }
+
 func url(l yamlLine) string {
-	return fmt.Sprintf("%v\n", Yellow(l.raw))
+	return fmt.Sprintf("%v\n", aurora.Yellow(l.raw))
 }

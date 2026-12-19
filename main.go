@@ -30,12 +30,13 @@ func checkArgs(a []string) {
 	if len(a) >= 2 {
 		// Someone's looking for...
 
-		if a[1] == "version" {
+		switch a[1] {
+		case "version":
 			// version
 			fmt.Println(version)
 			os.Exit(0)
 
-		} else if a[1] == "help" {
+		case "help":
 			// help
 			fmt.Println("You don't really need to read this! \nJust pipe me some YAML. I don't bite")
 			fmt.Println("\nExample:")
@@ -44,7 +45,7 @@ func checkArgs(a []string) {
 			fmt.Println("\thelp: get this helpful help")
 			fmt.Println("\tversion: get the version")
 			os.Exit(0)
-		} else {
+		default:
 			// trolling
 			fmt.Println("Not really sure of what you want! Maybe try help or version.")
 			os.Exit(0)
