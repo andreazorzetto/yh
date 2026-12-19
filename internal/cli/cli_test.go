@@ -15,13 +15,6 @@ import (
 
 const testVersion = "v1.2.3"
 
-const (
-	reset    = "\x1b[0m"
-	keyColor = "\x1b[91m"
-	strColor = "\x1b[33m"
-	numColor = "\x1b[34m"
-)
-
 type result struct {
 	stdout string
 	stderr string
@@ -87,7 +80,7 @@ func writeFile(t *testing.T, dir, name, content string) {
 }
 
 func TestHighlightsStdin(t *testing.T) {
-	assertOutput(t, run(t, "foo: bar\n"), keyColor+"foo"+reset+": "+strColor+"bar"+reset+"\n")
+	assertOutput(t, run(t, "foo: bar\n"), styled("⟦key|foo⟧: ⟦str|bar⟧\n"))
 }
 
 func TestHighlightsFileArgumentsInOrder(t *testing.T) {
@@ -97,7 +90,7 @@ func TestHighlightsFileArgumentsInOrder(t *testing.T) {
 
 	got := runIn(t, dir, "ignored: stdin\n", "b.yaml", "a.yaml")
 
-	assertOutput(t, got, keyColor+"b"+reset+": "+strColor+"x"+reset+"\n"+keyColor+"a"+reset+": "+numColor+"1"+reset+"\n")
+	assertOutput(t, got, styled("⟦key|b⟧: ⟦str|x⟧\n⟦key|a⟧: ⟦blue|1⟧\n"))
 }
 
 func TestHighlightsAbsoluteFilePath(t *testing.T) {
@@ -106,7 +99,7 @@ func TestHighlightsAbsoluteFilePath(t *testing.T) {
 
 	got := run(t, "", filepath.Join(elsewhere, "a.yaml"))
 
-	assertOutput(t, got, keyColor+"a"+reset+": "+numColor+"1"+reset+"\n")
+	assertOutput(t, got, styled("⟦key|a⟧: ⟦blue|1⟧\n"))
 }
 
 func TestDashReadsStdinAtItsPosition(t *testing.T) {
@@ -115,7 +108,7 @@ func TestDashReadsStdinAtItsPosition(t *testing.T) {
 
 	got := runIn(t, dir, "s: y\n", "-", "a.yaml")
 
-	assertOutput(t, got, keyColor+"s"+reset+": "+strColor+"y"+reset+"\n"+keyColor+"a"+reset+": "+numColor+"1"+reset+"\n")
+	assertOutput(t, got, styled("⟦key|s⟧: ⟦str|y⟧\n⟦key|a⟧: ⟦blue|1⟧\n"))
 }
 
 func TestUnreadableFileReportsErrorAndContinues(t *testing.T) {
@@ -124,7 +117,7 @@ func TestUnreadableFileReportsErrorAndContinues(t *testing.T) {
 
 	got := runIn(t, dir, "", "missing.yaml", "a.yaml")
 
-	want := keyColor + "a" + reset + ": " + numColor + "1" + reset + "\n"
+	want := styled("⟦key|a⟧: ⟦blue|1⟧\n")
 	if got.code != 1 || got.stdout != want {
 		t.Errorf("got %+v, want stdout %q and exit 1", got, want)
 	}
@@ -151,7 +144,7 @@ func TestHighlightsLinesLongerThan64KiB(t *testing.T) {
 
 	got := run(t, "a: "+long+"\nb: y\n")
 
-	assertOutput(t, got, keyColor+"a"+reset+": "+strColor+long+reset+"\n"+keyColor+"b"+reset+": "+strColor+"y"+reset+"\n")
+	assertOutput(t, got, styled("⟦key|a⟧: ⟦str|"+long+"⟧\n⟦key|b⟧: ⟦str|y⟧\n"))
 }
 
 func TestReadErrorReportsAndFails(t *testing.T) {
@@ -210,7 +203,7 @@ func TestDoubleDashEndsFlags(t *testing.T) {
 
 	got := runIn(t, dir, "", "--", "--version")
 
-	assertOutput(t, got, keyColor+"a"+reset+": "+numColor+"1"+reset+"\n")
+	assertOutput(t, got, styled("⟦key|a⟧: ⟦blue|1⟧\n"))
 }
 
 func TestOldSubcommandsAreTreatedAsFiles(t *testing.T) {

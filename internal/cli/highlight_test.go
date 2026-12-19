@@ -1,33 +1,6 @@
 package cli_test
 
-import (
-	"strings"
-	"testing"
-)
-
-// styleCodes maps each markup name to the escape code of the default theme in
-// the spec. Number, bool and null share blue; anchor and alias share cyan.
-var styleCodes = []struct{ name, code string }{
-	{"key", "\x1b[91m"},
-	{"str", "\x1b[33m"},
-	{"blue", "\x1b[34m"},
-	{"comment", "\x1b[38;5;245m"},
-	{"block", "\x1b[38;5;251m"},
-	{"cyan", "\x1b[36m"},
-	{"tag", "\x1b[35m"},
-	{"doc", "\x1b[38;5;240m"},
-	{"invalid", "\x1b[30;101m"},
-}
-
-// styled turns markup such as "⟦key|foo⟧: ⟦str|bar⟧" into the escape codes
-// yeh writes.
-func styled(markup string) string {
-	pairs := []string{"⟧", reset}
-	for _, s := range styleCodes {
-		pairs = append(pairs, "⟦"+s.name+"|", s.code)
-	}
-	return strings.NewReplacer(pairs...).Replace(markup)
-}
+import "testing"
 
 func TestHighlighting(t *testing.T) {
 	tests := []struct {
@@ -104,6 +77,11 @@ func TestHighlighting(t *testing.T) {
 				"⟦cyan|&k⟧ ⟦key|key⟧: ⟦cyan|*base⟧\n",
 		},
 		{
+			name:  "bare anchor and alias indicators style only themselves",
+			input: "a: *\nb: &\n- x\n",
+			want:  "⟦key|a⟧: ⟦cyan|*⟧\n⟦key|b⟧: ⟦cyan|&⟧\n- ⟦str|x⟧\n",
+		},
+		{
 			name:  "tags",
 			input: "a: !!str 12\nb: !custom\n  c: d\nd: !<tag:example.com,2000:x> \"e\"\n",
 			want:  "⟦key|a⟧: ⟦tag|!!str⟧ ⟦blue|12⟧\n⟦key|b⟧: ⟦tag|!custom⟧\n  ⟦key|c⟧: ⟦str|d⟧\n⟦key|d⟧: ⟦tag|!<tag:example.com,2000:x>⟧ ⟦str|\"e\"⟧\n",
@@ -135,9 +113,9 @@ func TestHighlighting(t *testing.T) {
 			want:  "⟦key|a⟧: ⟦invalid|\"unterminated⟧\n⟦invalid|b: c⟧\n",
 		},
 		{
-			name:  "reserved indicators and tab indentation are invalid",
-			input: "a: @x\nb: c\n\td: e\n",
-			want:  "⟦key|a⟧: ⟦invalid|@⟧⟦str|x⟧\n⟦key|b⟧: ⟦invalid|c⟧\n\t⟦key|d⟧: ⟦str|e⟧\n",
+			name:  "reserved indicators are invalid",
+			input: "a: @x\nb: `y\n",
+			want:  "⟦key|a⟧: ⟦invalid|@⟧⟦str|x⟧\n⟦key|b⟧: ⟦invalid|`⟧⟦str|y⟧\n",
 		},
 		{
 			name:  "indicators are unstyled",

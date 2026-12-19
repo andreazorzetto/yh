@@ -46,7 +46,7 @@ func Render(w io.Writer, src string, th theme.Theme) error {
 }
 
 func element(tk *token.Token) theme.Element {
-	if named, ok := nameOf(tk.Prev); ok {
+	if named, ok := anchorOrAliasName(tk); ok {
 		return named
 	}
 	if isBlockScalarContent(tk) {
@@ -81,10 +81,11 @@ func element(tk *token.Token) theme.Element {
 	}
 }
 
-// nameOf reports the element of the token after prev when prev is a bare
-// anchor or alias indicator, whose name the lexer emits as the next token.
-func nameOf(prev *token.Token) (theme.Element, bool) {
-	if prev == nil {
+// anchorOrAliasName reports whether tk is the name of an anchor or alias,
+// which the lexer emits as a separate token directly after a bare & or *.
+func anchorOrAliasName(tk *token.Token) (theme.Element, bool) {
+	prev := tk.Prev
+	if prev == nil || tk.Origin == "" || strings.ContainsRune(whitespace, rune(tk.Origin[0])) {
 		return 0, false
 	}
 	switch text := strings.Trim(prev.Origin, whitespace); {

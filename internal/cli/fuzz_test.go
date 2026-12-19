@@ -1,27 +1,17 @@
 package cli_test
 
 import (
-	"os"
-	"path/filepath"
-	"regexp"
 	"strings"
 	"testing"
 
 	"github.com/isindir/yeh/internal/cli"
 )
 
-var styledSpan = regexp.MustCompile(`\x1b\[[0-9;]+m([^\x1b]*)\x1b\[0m`)
-
 // FuzzHighlighting checks for any input that highlighting succeeds, keeps
 // fidelity and never wraps whitespace in a style.
 func FuzzHighlighting(f *testing.F) {
-	inputs, _ := filepath.Glob(filepath.Join("testdata", "golden", "*.yaml"))
-	for _, input := range inputs {
-		src, err := os.ReadFile(input)
-		if err != nil {
-			f.Fatal(err)
-		}
-		f.Add(string(src))
+	for _, input := range goldenInputs(f) {
+		f.Add(readFile(f, input))
 	}
 	f.Add("a: \"x\r\n  y\"\r\n? [a, {b: &c *d}]\n: !t |-2\n   z\n...\n%TAG !e! tag:e,2000:\n--- >\n\tq\n")
 

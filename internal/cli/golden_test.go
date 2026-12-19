@@ -4,46 +4,25 @@ import (
 	"flag"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
 	"testing"
 )
 
 var update = flag.Bool("update", false, "rewrite the golden files from current output")
 
-var styleCode = regexp.MustCompile(`\x1b\[[0-9;]*m`)
-
-func stripStyles(s string) string { return styleCode.ReplaceAllString(s, "") }
-
-// markup is the inverse of styled, so golden files stay readable.
-func markup(output string) string {
-	pairs := []string{reset, "⟧"}
-	for _, s := range styleCodes {
-		pairs = append(pairs, s.code, "⟦"+s.name+"|")
-	}
-	return strings.NewReplacer(pairs...).Replace(output)
-}
-
 // TestGoldenCorpus highlights every testdata/golden/NAME.yaml and compares the
 // output, written as markup, with NAME.golden.
 func TestGoldenCorpus(t *testing.T) {
-	inputs, err := filepath.Glob(filepath.Join("testdata", "golden", "*.yaml"))
-	if err != nil || len(inputs) == 0 {
-		t.Fatalf("no golden inputs found (err %v)", err)
-	}
-	for _, input := range inputs {
+	for _, input := range goldenInputs(t) {
 		t.Run(strings.TrimSuffix(filepath.Base(input), ".yaml"), func(t *testing.T) {
-			src, err := os.ReadFile(input)
-			if err != nil {
-				t.Fatal(err)
-			}
+			src := readFile(t, input)
 
-			got := run(t, string(src))
+			got := run(t, src)
 
 			if got.code != 0 || got.stderr != "" {
 				t.Fatalf("got exit %d and stderr %q, want exit 0 and no stderr", got.code, got.stderr)
 			}
-			if stripStyles(got.stdout) != string(src) {
+			if stripStyles(got.stdout) != src {
 				t.Errorf("output with styles removed differs from the input")
 			}
 			gotMarkup := markup(got.stdout)
@@ -57,11 +36,7 @@ func TestGoldenCorpus(t *testing.T) {
 				}
 				return
 			}
-			want, err := os.ReadFile(golden)
-			if err != nil {
-				t.Fatalf("%v (run with -update to create it)", err)
-			}
-			assertSameLines(t, gotMarkup, string(want))
+			assertSameLines(t, gotMarkup, readFile(t, golden))
 		})
 	}
 }

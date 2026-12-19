@@ -79,22 +79,13 @@ func (c Color) params(background bool) string {
 
 // Style is how one element is drawn.
 type Style struct {
-	Fg, Bg                  Color
-	Bold, Italic, Underline bool
+	Fg, Bg Color
 }
 
 // SGR returns the escape sequence that turns the style on, or "" for a style
 // that changes nothing.
 func (s Style) SGR() string {
 	var params []string
-	for _, attr := range []struct {
-		on   bool
-		code string
-	}{{s.Bold, "1"}, {s.Italic, "3"}, {s.Underline, "4"}} {
-		if attr.on {
-			params = append(params, attr.code)
-		}
-	}
 	if p := s.Fg.params(false); p != "" {
 		params = append(params, p)
 	}
