@@ -1,0 +1,16 @@
+defaults: &defaults
+  adapter: postgres
+  host: &host db.internal
+development:
+  <<: *defaults
+  database: dev
+  replica: *host
+seq: !!seq
+  - !!int "3"
+  - !local item
+  - !<tag:yaml.org,2002:str> verbatim
+&key-anchor anchored-key: value
+*host : alias as key
+set: !!set
+  ? a
+  ? b

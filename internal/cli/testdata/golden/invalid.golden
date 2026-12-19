@@ -1,0 +1,7 @@
+⟦key|valid⟧: ⟦str|start⟧
+⟦key|reserved⟧: ⟦invalid|@⟧⟦str|handle⟧
+⟦key|backtick⟧: ⟦invalid|`⟧⟦str|cmd`⟧
+⟦key|tabbed⟧:
+	⟦key|indented⟧: ⟦str|with a tab⟧
+⟦key|unterminated⟧: ⟦invalid|"never closed⟧
+⟦invalid|after: the quote⟧

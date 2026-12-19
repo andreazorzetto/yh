@@ -1,0 +1,11 @@
+⟦key|apiVersion⟧: ⟦str|v1⟧
+⟦key|kind⟧: ⟦str|ConfigMap⟧
+
+⟦comment|# comment⟧
+⟦key|data⟧:
+  ⟦key|script⟧: |
+    ⟦block|echo hi⟧
+
+    ⟦block|exit 0⟧
+  ⟦key|quoted⟧: ⟦str|"a⟧
+    ⟦str|b"⟧

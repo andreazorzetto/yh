@@ -1,0 +1,104 @@
+⟦key|apiVersion⟧: ⟦str|apps/v1⟧
+⟦key|kind⟧: ⟦str|Deployment⟧
+⟦key|metadata⟧:
+  ⟦key|annotations⟧:
+    ⟦key|deployment.kubernetes.io/revision⟧: ⟦str|"3"⟧
+    ⟦key|kubectl.kubernetes.io/last-applied-configuration⟧: |
+      ⟦block|{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"web","namespace":"default"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"web"}},"template":{"metadata":{"labels":{"app":"web"}},"spec":{"containers":[{"image":"nginx:1.27.3","name":"nginx","ports":[{"containerPort":80}]}]}}}}⟧
+  ⟦key|creationTimestamp⟧: ⟦str|"2026-12-18T09:14:02Z"⟧
+  ⟦key|generation⟧: ⟦blue|3⟧
+  ⟦key|labels⟧:
+    ⟦key|app⟧: ⟦str|web⟧
+  ⟦key|managedFields⟧:
+  - ⟦key|apiVersion⟧: ⟦str|apps/v1⟧
+    ⟦key|fieldsType⟧: ⟦str|FieldsV1⟧
+    ⟦key|fieldsV1⟧:
+      ⟦key|f:metadata⟧:
+        ⟦key|f:annotations⟧:
+          ⟦key|.⟧: {}
+          ⟦key|f:kubectl.kubernetes.io/last-applied-configuration⟧: {}
+        ⟦key|f:labels⟧:
+          ⟦key|.⟧: {}
+          ⟦key|f:app⟧: {}
+      ⟦key|f:spec⟧:
+        ⟦key|f:progressDeadlineSeconds⟧: {}
+        ⟦key|f:replicas⟧: {}
+        ⟦key|f:template⟧:
+          ⟦key|f:spec⟧:
+            ⟦key|f:containers⟧:
+              ⟦key|k:{"name":"nginx"}⟧:
+                ⟦key|.⟧: {}
+                ⟦key|f:image⟧: {}
+                ⟦key|f:ports⟧:
+                  ⟦key|.⟧: {}
+                  ⟦key|k:{"containerPort":80,"protocol":"TCP"}⟧:
+                    ⟦key|.⟧: {}
+                    ⟦key|f:containerPort⟧: {}
+    ⟦key|manager⟧: ⟦str|kubectl-client-side-apply⟧
+    ⟦key|operation⟧: ⟦str|Update⟧
+    ⟦key|time⟧: ⟦str|"2026-12-18T09:14:02Z"⟧
+  - ⟦key|apiVersion⟧: ⟦str|apps/v1⟧
+    ⟦key|fieldsType⟧: ⟦str|FieldsV1⟧
+    ⟦key|fieldsV1⟧:
+      ⟦key|f:status⟧:
+        ⟦key|f:conditions⟧:
+          ⟦key|k:{"type":"Available"}⟧:
+            ⟦key|.⟧: {}
+            ⟦key|f:lastTransitionTime⟧: {}
+            ⟦key|f:status⟧: {}
+          ⟦key|k:{"type":"Progressing"}⟧:
+            ⟦key|f:lastUpdateTime⟧: {}
+    ⟦key|manager⟧: ⟦str|kube-controller-manager⟧
+    ⟦key|operation⟧: ⟦str|Update⟧
+    ⟦key|subresource⟧: ⟦str|status⟧
+    ⟦key|time⟧: ⟦str|"2026-12-18T09:20:41Z"⟧
+  ⟦key|name⟧: ⟦str|web⟧
+  ⟦key|namespace⟧: ⟦str|default⟧
+  ⟦key|resourceVersion⟧: ⟦str|"184467"⟧
+  ⟦key|uid⟧: ⟦str|5b0f6c1e-8d2a-4c47-9a3e-2f1d7e6b9c40⟧
+⟦key|spec⟧:
+  ⟦key|progressDeadlineSeconds⟧: ⟦blue|600⟧
+  ⟦key|replicas⟧: ⟦blue|2⟧
+  ⟦key|revisionHistoryLimit⟧: ⟦blue|10⟧
+  ⟦key|selector⟧:
+    ⟦key|matchLabels⟧:
+      ⟦key|app⟧: ⟦str|web⟧
+  ⟦key|strategy⟧:
+    ⟦key|rollingUpdate⟧:
+      ⟦key|maxSurge⟧: ⟦str|25%⟧
+      ⟦key|maxUnavailable⟧: ⟦str|25%⟧
+    ⟦key|type⟧: ⟦str|RollingUpdate⟧
+  ⟦key|template⟧:
+    ⟦key|metadata⟧:
+      ⟦key|creationTimestamp⟧: ⟦blue|null⟧
+      ⟦key|labels⟧:
+        ⟦key|app⟧: ⟦str|web⟧
+    ⟦key|spec⟧:
+      ⟦key|containers⟧:
+      - ⟦key|image⟧: ⟦str|nginx:1.27.3⟧
+        ⟦key|imagePullPolicy⟧: ⟦str|IfNotPresent⟧
+        ⟦key|name⟧: ⟦str|nginx⟧
+        ⟦key|ports⟧:
+        - ⟦key|containerPort⟧: ⟦blue|80⟧
+          ⟦key|protocol⟧: ⟦str|TCP⟧
+        ⟦key|resources⟧: {}
+        ⟦key|terminationMessagePath⟧: ⟦str|/dev/termination-log⟧
+        ⟦key|terminationMessagePolicy⟧: ⟦str|File⟧
+      ⟦key|dnsPolicy⟧: ⟦str|ClusterFirst⟧
+      ⟦key|restartPolicy⟧: ⟦str|Always⟧
+      ⟦key|schedulerName⟧: ⟦str|default-scheduler⟧
+      ⟦key|securityContext⟧: {}
+      ⟦key|terminationGracePeriodSeconds⟧: ⟦blue|30⟧
+⟦key|status⟧:
+  ⟦key|availableReplicas⟧: ⟦blue|2⟧
+  ⟦key|conditions⟧:
+  - ⟦key|lastTransitionTime⟧: ⟦str|"2026-12-18T09:14:05Z"⟧
+    ⟦key|lastUpdateTime⟧: ⟦str|"2026-12-18T09:14:05Z"⟧
+    ⟦key|message⟧: ⟦str|Deployment has minimum availability.⟧
+    ⟦key|reason⟧: ⟦str|MinimumReplicasAvailable⟧
+    ⟦key|status⟧: ⟦str|"True"⟧
+    ⟦key|type⟧: ⟦str|Available⟧
+  ⟦key|observedGeneration⟧: ⟦blue|3⟧
+  ⟦key|readyReplicas⟧: ⟦blue|2⟧
+  ⟦key|replicas⟧: ⟦blue|2⟧
+  ⟦key|updatedReplicas⟧: ⟦blue|2⟧

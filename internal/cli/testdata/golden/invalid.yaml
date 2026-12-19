@@ -1,0 +1,7 @@
+valid: start
+reserved: @handle
+backtick: `cmd`
+tabbed:
+	indented: with a tab
+unterminated: "never closed
+after: the quote

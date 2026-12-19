@@ -1,0 +1,77 @@
+⟦key|apiVersion⟧: ⟦str|apps/v1⟧
+⟦key|kind⟧: ⟦str|Deployment⟧
+⟦key|metadata⟧:
+  ⟦key|labels⟧:
+    ⟦key|app⟧: ⟦str|web⟧
+  ⟦key|name⟧: ⟦str|web⟧
+⟦key|spec⟧:
+  ⟦key|replicas⟧: ⟦blue|2⟧
+  ⟦key|selector⟧:
+    ⟦key|matchLabels⟧:
+      ⟦key|app⟧: ⟦str|web⟧
+  ⟦key|strategy⟧: {}
+  ⟦key|template⟧:
+    ⟦key|metadata⟧:
+      ⟦key|labels⟧:
+        ⟦key|app⟧: ⟦str|web⟧
+    ⟦key|spec⟧:
+      ⟦key|containers⟧:
+      - ⟦key|image⟧: ⟦str|nginx:1.27.3⟧
+        ⟦key|name⟧: ⟦str|nginx⟧
+        ⟦key|ports⟧:
+        - ⟦key|containerPort⟧: ⟦blue|80⟧
+        ⟦key|resources⟧: {}
+⟦key|status⟧: {}
+⟦doc|---⟧
+⟦key|apiVersion⟧: ⟦str|v1⟧
+⟦key|data⟧:
+  ⟦key|LOG_LEVEL⟧: ⟦str|debug⟧
+  ⟦key|config.yaml⟧: |
+    ⟦block|server:⟧
+      ⟦block|port: 8080⟧
+      ⟦block|host: "0.0.0.0"⟧
+⟦key|kind⟧: ⟦str|ConfigMap⟧
+⟦key|metadata⟧:
+  ⟦key|name⟧: ⟦str|app-config⟧
+⟦doc|---⟧
+⟦key|apiVersion⟧: ⟦str|v1⟧
+⟦key|kind⟧: ⟦str|Service⟧
+⟦key|metadata⟧:
+  ⟦key|labels⟧:
+    ⟦key|app⟧: ⟦str|web⟧
+  ⟦key|name⟧: ⟦str|web⟧
+⟦key|spec⟧:
+  ⟦key|ports⟧:
+  - ⟦key|name⟧: ⟦str|80-8080⟧
+    ⟦key|port⟧: ⟦blue|80⟧
+    ⟦key|protocol⟧: ⟦str|TCP⟧
+    ⟦key|targetPort⟧: ⟦blue|8080⟧
+  ⟦key|selector⟧:
+    ⟦key|app⟧: ⟦str|web⟧
+  ⟦key|type⟧: ⟦str|ClusterIP⟧
+⟦key|status⟧:
+  ⟦key|loadBalancer⟧: {}
+⟦doc|---⟧
+⟦key|apiVersion⟧: ⟦str|batch/v1⟧
+⟦key|kind⟧: ⟦str|CronJob⟧
+⟦key|metadata⟧:
+  ⟦key|name⟧: ⟦str|backup⟧
+⟦key|spec⟧:
+  ⟦key|jobTemplate⟧:
+    ⟦key|metadata⟧:
+      ⟦key|name⟧: ⟦str|backup⟧
+    ⟦key|spec⟧:
+      ⟦key|template⟧:
+        ⟦key|metadata⟧: {}
+        ⟦key|spec⟧:
+          ⟦key|containers⟧:
+          - ⟦key|command⟧:
+            - ⟦str|sh⟧
+            - ⟦str|-c⟧
+            - ⟦str|tar czf /backup/$(date +%s).tgz /data | tee /dev/null⟧
+            ⟦key|image⟧: ⟦str|busybox:1.36⟧
+            ⟦key|name⟧: ⟦str|backup⟧
+            ⟦key|resources⟧: {}
+          ⟦key|restartPolicy⟧: ⟦str|OnFailure⟧
+  ⟦key|schedule⟧: ⟦str|'*/5 * * * *'⟧
+⟦key|status⟧: {}

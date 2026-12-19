@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+
+# comment
+data:
+  script: |
+    echo hi
+
+    exit 0
+  quoted: "a
+    b"

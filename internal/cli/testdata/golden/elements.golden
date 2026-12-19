@@ -1,0 +1,21 @@
+⟦doc|%YAML⟧ ⟦doc|1.2⟧
+⟦doc|---⟧
+⟦comment|# every element in its default style⟧
+⟦key|key⟧: ⟦str|plain string⟧
+⟦key|quoted⟧: ⟦str|"double"⟧ ⟦comment|# trailing comment⟧
+⟦key|single⟧: ⟦str|'single'⟧
+⟦key|number⟧: ⟦blue|42⟧
+⟦key|float⟧: ⟦blue|-3.5e+2⟧
+⟦key|bool⟧: ⟦blue|true⟧
+⟦key|"null"⟧: ⟦blue|~⟧
+⟦key|block⟧: |
+  ⟦block|block scalar content⟧
+⟦key|folded⟧: >-
+  ⟦block|folded⟧
+  ⟦block|content⟧
+⟦key|anchor⟧: ⟦cyan|&anchor⟧ ⟦str|value⟧
+⟦key|alias⟧: ⟦cyan|*anchor⟧
+⟦key|<<⟧: ⟦cyan|*anchor⟧
+⟦key|tagged⟧: ⟦tag|!!str⟧ ⟦blue|7⟧
+⟦key|flow⟧: {⟦key|a⟧: [⟦blue|1⟧, ⟦str|two⟧], ? ⟦key|b⟧ : ⟦str|c⟧}
+⟦doc|...⟧

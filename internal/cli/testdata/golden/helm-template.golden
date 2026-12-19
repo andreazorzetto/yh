@@ -1,0 +1,103 @@
+⟦doc|---⟧
+⟦comment|# Source: demo/templates/serviceaccount.yaml⟧
+⟦key|apiVersion⟧: ⟦str|v1⟧
+⟦key|kind⟧: ⟦str|ServiceAccount⟧
+⟦key|metadata⟧:
+  ⟦key|name⟧: ⟦str|demo⟧
+  ⟦key|labels⟧:
+    ⟦key|helm.sh/chart⟧: ⟦str|demo-0.1.0⟧
+    ⟦key|app.kubernetes.io/name⟧: ⟦str|demo⟧
+    ⟦key|app.kubernetes.io/instance⟧: ⟦str|demo⟧
+    ⟦key|app.kubernetes.io/version⟧: ⟦str|"1.16.0"⟧
+    ⟦key|app.kubernetes.io/managed-by⟧: ⟦str|Helm⟧
+⟦key|automountServiceAccountToken⟧: ⟦blue|true⟧
+
+⟦doc|---⟧
+⟦comment|# Source: demo/templates/service.yaml⟧
+⟦key|apiVersion⟧: ⟦str|v1⟧
+⟦key|kind⟧: ⟦str|Service⟧
+⟦key|metadata⟧:
+  ⟦key|name⟧: ⟦str|demo⟧
+  ⟦key|labels⟧:
+    ⟦key|helm.sh/chart⟧: ⟦str|demo-0.1.0⟧
+    ⟦key|app.kubernetes.io/name⟧: ⟦str|demo⟧
+    ⟦key|app.kubernetes.io/instance⟧: ⟦str|demo⟧
+    ⟦key|app.kubernetes.io/version⟧: ⟦str|"1.16.0"⟧
+    ⟦key|app.kubernetes.io/managed-by⟧: ⟦str|Helm⟧
+⟦key|spec⟧:
+  ⟦key|type⟧: ⟦str|ClusterIP⟧
+  ⟦key|ports⟧:
+    - ⟦key|port⟧: ⟦blue|80⟧
+      ⟦key|targetPort⟧: ⟦str|http⟧
+      ⟦key|protocol⟧: ⟦str|TCP⟧
+      ⟦key|name⟧: ⟦str|http⟧
+  ⟦key|selector⟧:
+    ⟦key|app.kubernetes.io/name⟧: ⟦str|demo⟧
+    ⟦key|app.kubernetes.io/instance⟧: ⟦str|demo⟧
+
+⟦doc|---⟧
+⟦comment|# Source: demo/templates/deployment.yaml⟧
+⟦key|apiVersion⟧: ⟦str|apps/v1⟧
+⟦key|kind⟧: ⟦str|Deployment⟧
+⟦key|metadata⟧:
+  ⟦key|name⟧: ⟦str|demo⟧
+  ⟦key|labels⟧:
+    ⟦key|helm.sh/chart⟧: ⟦str|demo-0.1.0⟧
+    ⟦key|app.kubernetes.io/name⟧: ⟦str|demo⟧
+    ⟦key|app.kubernetes.io/instance⟧: ⟦str|demo⟧
+    ⟦key|app.kubernetes.io/version⟧: ⟦str|"1.16.0"⟧
+    ⟦key|app.kubernetes.io/managed-by⟧: ⟦str|Helm⟧
+⟦key|spec⟧:
+  ⟦key|replicas⟧: ⟦blue|1⟧
+  ⟦key|selector⟧:
+    ⟦key|matchLabels⟧:
+      ⟦key|app.kubernetes.io/name⟧: ⟦str|demo⟧
+      ⟦key|app.kubernetes.io/instance⟧: ⟦str|demo⟧
+  ⟦key|template⟧:
+    ⟦key|metadata⟧:
+      ⟦key|labels⟧:
+        ⟦key|helm.sh/chart⟧: ⟦str|demo-0.1.0⟧
+        ⟦key|app.kubernetes.io/name⟧: ⟦str|demo⟧
+        ⟦key|app.kubernetes.io/instance⟧: ⟦str|demo⟧
+        ⟦key|app.kubernetes.io/version⟧: ⟦str|"1.16.0"⟧
+        ⟦key|app.kubernetes.io/managed-by⟧: ⟦str|Helm⟧
+    ⟦key|spec⟧:
+      ⟦key|serviceAccountName⟧: ⟦str|demo⟧
+      ⟦key|containers⟧:
+        - ⟦key|name⟧: ⟦str|demo⟧
+          ⟦key|image⟧: ⟦str|"nginx:1.16.0"⟧
+          ⟦key|imagePullPolicy⟧: ⟦str|IfNotPresent⟧
+          ⟦key|ports⟧:
+            - ⟦key|name⟧: ⟦str|http⟧
+              ⟦key|containerPort⟧: ⟦blue|80⟧
+              ⟦key|protocol⟧: ⟦str|TCP⟧
+          ⟦key|livenessProbe⟧:
+            ⟦key|httpGet⟧:
+              ⟦key|path⟧: ⟦str|/⟧
+              ⟦key|port⟧: ⟦str|http⟧
+          ⟦key|readinessProbe⟧:
+            ⟦key|httpGet⟧:
+              ⟦key|path⟧: ⟦str|/⟧
+              ⟦key|port⟧: ⟦str|http⟧
+⟦doc|---⟧
+⟦comment|# Source: demo/templates/tests/test-connection.yaml⟧
+⟦key|apiVersion⟧: ⟦str|v1⟧
+⟦key|kind⟧: ⟦str|Pod⟧
+⟦key|metadata⟧:
+  ⟦key|name⟧: ⟦str|"demo-test-connection"⟧
+  ⟦key|labels⟧:
+    ⟦key|helm.sh/chart⟧: ⟦str|demo-0.1.0⟧
+    ⟦key|app.kubernetes.io/name⟧: ⟦str|demo⟧
+    ⟦key|app.kubernetes.io/instance⟧: ⟦str|demo⟧
+    ⟦key|app.kubernetes.io/version⟧: ⟦str|"1.16.0"⟧
+    ⟦key|app.kubernetes.io/managed-by⟧: ⟦str|Helm⟧
+  ⟦key|annotations⟧:
+    ⟦key|"helm.sh/hook"⟧: ⟦str|test⟧
+⟦key|spec⟧:
+  ⟦key|containers⟧:
+    - ⟦key|name⟧: ⟦str|wget⟧
+      ⟦key|image⟧: ⟦str|busybox⟧
+      ⟦key|command⟧: [⟦str|'wget'⟧]
+      ⟦key|args⟧: [⟦str|'demo:80'⟧]
+  ⟦key|restartPolicy⟧: ⟦str|Never⟧
+

@@ -1,0 +1,45 @@
+# The cases of yh's line classification unit tests, one document each.
+serviceAccount: hashicorp-consul-server
+---
+https://github.com
+---
+https//github.com
+---
+f:deployment.kubernetes.io/revision: {}
+---
+k{"type""Progressing"}:
+---
+serviceAccount:hashicorp-consul-server
+---
+randomValuesNotURL: //6574738:123
+---
+- apple
+---
+- -apple
+---
+- this is not a comment
+---
+apple
+---
+apple-
+---
+a: true
+b: false
+c: False
+---
+a: not boolean
+---
+a: 657890
+b: 123123.12312
+c: 127.0.0.1
+---
+a: test not a number
+---
+data: |-
+  text
+---
+a: something >
+  text
+---
+a: something --
+  b: c

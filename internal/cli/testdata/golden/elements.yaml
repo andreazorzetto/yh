@@ -1,0 +1,21 @@
+%YAML 1.2
+---
+# every element in its default style
+key: plain string
+quoted: "double" # trailing comment
+single: 'single'
+number: 42
+float: -3.5e+2
+bool: true
+"null": ~
+block: |
+  block scalar content
+folded: >-
+  folded
+  content
+anchor: &anchor value
+alias: *anchor
+<<: *anchor
+tagged: !!str 7
+flow: {a: [1, two], ? b : c}
+...

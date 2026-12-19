@@ -1,0 +1,16 @@
+⟦key|defaults⟧: ⟦cyan|&defaults⟧
+  ⟦key|adapter⟧: ⟦str|postgres⟧
+  ⟦key|host⟧: ⟦cyan|&host⟧ ⟦str|db.internal⟧
+⟦key|development⟧:
+  ⟦key|<<⟧: ⟦cyan|*defaults⟧
+  ⟦key|database⟧: ⟦str|dev⟧
+  ⟦key|replica⟧: ⟦cyan|*host⟧
+⟦key|seq⟧: ⟦tag|!!seq⟧
+  - ⟦tag|!!int⟧ ⟦str|"3"⟧
+  - ⟦tag|!local⟧ ⟦str|item⟧
+  - ⟦tag|!<tag:yaml.org,2002:str>⟧ ⟦str|verbatim⟧
+⟦cyan|&key-anchor⟧ ⟦key|anchored-key⟧: ⟦str|value⟧
+⟦cyan|*host⟧ : ⟦str|alias as key⟧
+⟦key|set⟧: ⟦tag|!!set⟧
+  ? ⟦key|a⟧
+  ? ⟦key|b⟧

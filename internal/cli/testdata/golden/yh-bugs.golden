@@ -1,0 +1,25 @@
+⟦comment|# Upstream #24: a comment line with: colons   and spacing⟧
+⟦key|apiVersion⟧: ⟦str|v1⟧
+
+⟦comment|# Upstream #20: the blank lines around this comment stay here⟧
+
+
+⟦key|kind⟧: ⟦str|ConfigMap⟧   ⟦comment|# upstream #23: trailing comments use the comment style⟧
+⟦key|data⟧:
+  ⟦key|pipe⟧: ⟦str|echo a | grep b⟧
+  ⟦key|arrow⟧: ⟦str|a > b⟧
+  ⟦key|after⟧: ⟦str|these lines are not greyed out⟧
+  ⟦key|url⟧: ⟦str|http://example.com:8080/path⟧ ⟦comment|# comment: with colon⟧
+  ⟦key|script⟧: |
+    ⟦block|#!/bin/sh⟧
+    ⟦block|cat <<EOF⟧
+    ⟦block|key: not a key inside a block scalar⟧
+    ⟦block|EOF⟧
+  ⟦key|heredoc⟧: ⟦str|done⟧
+⟦key|lines⟧:
+- ⟦str|EOF⟧
+- ⟦str|after EOF⟧
+⟦doc|---⟧
+⟦str|EOF⟧
+⟦doc|---⟧
+⟦key|after⟧: ⟦str|the EOF document⟧

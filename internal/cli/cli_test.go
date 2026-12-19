@@ -2,10 +2,13 @@ package cli_test
 
 import (
 	"bytes"
+	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/iotest"
 
 	"github.com/isindir/yeh/internal/cli"
 )
@@ -13,12 +16,10 @@ import (
 const testVersion = "v1.2.3"
 
 const (
-	reset     = "\x1b[0m"
-	keyColor  = "\x1b[91m"
-	strColor  = "\x1b[33m"
-	numColor  = "\x1b[34m"
-	blockText = "\x1b[38;5;251m"
-	invalid   = "\x1b[30;101m"
+	reset    = "\x1b[0m"
+	keyColor = "\x1b[91m"
+	strColor = "\x1b[33m"
+	numColor = "\x1b[34m"
 )
 
 type result struct {
@@ -142,6 +143,24 @@ func TestDirectoryArgumentReportsError(t *testing.T) {
 
 	if got.code != 1 || got.stdout != "" || !strings.Contains(got.stderr, "conf.d") {
 		t.Errorf("got %+v, want exit 1 with an error naming conf.d", got)
+	}
+}
+
+func TestHighlightsLinesLongerThan64KiB(t *testing.T) {
+	long := strings.Repeat("x", 100*1024)
+
+	got := run(t, "a: "+long+"\nb: y\n")
+
+	assertOutput(t, got, keyColor+"a"+reset+": "+strColor+long+reset+"\n"+keyColor+"b"+reset+": "+strColor+"y"+reset+"\n")
+}
+
+func TestReadErrorReportsAndFails(t *testing.T) {
+	failing := io.MultiReader(strings.NewReader("a: 1\n"), iotest.ErrReader(errors.New("disk on fire")))
+
+	got := runWith(t, func(p *cli.Process) { p.Stdin = failing })
+
+	if got.code != 1 || got.stderr != "yeh: -: disk on fire\n" {
+		t.Errorf("got %+v, want exit 1 and the read error on stderr", got)
 	}
 }
 

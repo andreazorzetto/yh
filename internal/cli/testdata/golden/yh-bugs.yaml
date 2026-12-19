@@ -1,0 +1,25 @@
+# Upstream #24: a comment line with: colons   and spacing
+apiVersion: v1
+
+# Upstream #20: the blank lines around this comment stay here
+
+
+kind: ConfigMap   # upstream #23: trailing comments use the comment style
+data:
+  pipe: echo a | grep b
+  arrow: a > b
+  after: these lines are not greyed out
+  url: http://example.com:8080/path # comment: with colon
+  script: |
+    #!/bin/sh
+    cat <<EOF
+    key: not a key inside a block scalar
+    EOF
+  heredoc: done
+lines:
+- EOF
+- after EOF
+---
+EOF
+---
+after: the EOF document

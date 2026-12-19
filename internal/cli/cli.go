@@ -11,7 +11,8 @@ import (
 	"path/filepath"
 	"runtime/debug"
 
-	"github.com/isindir/yeh/internal/highlight"
+	"github.com/isindir/yeh/internal/render"
+	"github.com/isindir/yeh/internal/theme"
 )
 
 const (
@@ -121,12 +122,11 @@ func highlightInput(p Process, name string) error {
 		defer func() { _ = f.Close() }()
 		r = f
 	}
-	h, err := highlight.Highlight(r)
+	src, err := io.ReadAll(r)
 	if err != nil {
 		return fmt.Errorf("%s: %w", name, err)
 	}
-	_, err = io.WriteString(p.Stdout, h)
-	return err
+	return render.Render(p.Stdout, string(src), theme.Default())
 }
 
 func writeOrFail(p Process, s string) int {

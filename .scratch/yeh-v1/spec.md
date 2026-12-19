@@ -113,7 +113,7 @@ A maintained fork named `yeh` (see ADR-0001). Highlighting is rebuilt on the `go
   | block-scalar (content) | 256-color 251 |
   | anchor, alias | cyan |
   | tag | magenta |
-  | document (`---`, `...`, directives) | 256-color grey |
+  | document (`---`, `...`, directives) | 256-color 240 |
   | indicator | none |
   | invalid | black on bright-red |
 

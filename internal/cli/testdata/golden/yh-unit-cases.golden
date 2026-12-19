@@ -1,0 +1,45 @@
+⟦comment|# The cases of yh's line classification unit tests, one document each.⟧
+⟦key|serviceAccount⟧: ⟦str|hashicorp-consul-server⟧
+⟦doc|---⟧
+⟦str|https://github.com⟧
+⟦doc|---⟧
+⟦str|https//github.com⟧
+⟦doc|---⟧
+⟦key|f:deployment.kubernetes.io/revision⟧: {}
+⟦doc|---⟧
+⟦key|k{"type""Progressing"}⟧:
+⟦doc|---⟧
+⟦str|serviceAccount:hashicorp-consul-server⟧
+⟦doc|---⟧
+⟦key|randomValuesNotURL⟧: ⟦str|//6574738:123⟧
+⟦doc|---⟧
+- ⟦str|apple⟧
+⟦doc|---⟧
+- ⟦str|-apple⟧
+⟦doc|---⟧
+- ⟦str|this is not a comment⟧
+⟦doc|---⟧
+⟦str|apple⟧
+⟦doc|---⟧
+⟦str|apple-⟧
+⟦doc|---⟧
+⟦key|a⟧: ⟦blue|true⟧
+⟦key|b⟧: ⟦blue|false⟧
+⟦key|c⟧: ⟦blue|False⟧
+⟦doc|---⟧
+⟦key|a⟧: ⟦str|not boolean⟧
+⟦doc|---⟧
+⟦key|a⟧: ⟦blue|657890⟧
+⟦key|b⟧: ⟦blue|123123.12312⟧
+⟦key|c⟧: ⟦str|127.0.0.1⟧
+⟦doc|---⟧
+⟦key|a⟧: ⟦str|test not a number⟧
+⟦doc|---⟧
+⟦key|data⟧: |-
+  ⟦block|text⟧
+⟦doc|---⟧
+⟦key|a⟧: ⟦str|something >⟧
+  ⟦str|text⟧
+⟦doc|---⟧
+⟦key|a⟧: ⟦key|something --⟧
+  ⟦key|b⟧: ⟦str|c⟧

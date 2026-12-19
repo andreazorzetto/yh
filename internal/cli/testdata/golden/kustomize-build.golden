@@ -1,0 +1,41 @@
+⟦key|apiVersion⟧: ⟦str|v1⟧
+⟦key|data⟧:
+  ⟦key|FEATURE_FLAGS⟧: ⟦str|a,b,c⟧
+  ⟦key|nginx.conf⟧: |
+    ⟦block|server {⟧
+      ⟦block|listen 80;⟧
+      ⟦block|location / { proxy_pass http://api:8080; }⟧
+    ⟦block|}⟧
+⟦key|kind⟧: ⟦str|ConfigMap⟧
+⟦key|metadata⟧:
+  ⟦key|labels⟧:
+    ⟦key|app.kubernetes.io/part-of⟧: ⟦str|shop⟧
+  ⟦key|name⟧: ⟦str|prod-settings-cbkf9mmm99⟧
+  ⟦key|namespace⟧: ⟦str|shop⟧
+⟦doc|---⟧
+⟦key|apiVersion⟧: ⟦str|apps/v1⟧
+⟦key|kind⟧: ⟦str|Deployment⟧
+⟦key|metadata⟧:
+  ⟦key|labels⟧:
+    ⟦key|app.kubernetes.io/part-of⟧: ⟦str|shop⟧
+  ⟦key|name⟧: ⟦str|prod-api⟧
+  ⟦key|namespace⟧: ⟦str|shop⟧
+⟦key|spec⟧:
+  ⟦key|replicas⟧: ⟦blue|3⟧
+  ⟦key|selector⟧:
+    ⟦key|matchLabels⟧:
+      ⟦key|app.kubernetes.io/part-of⟧: ⟦str|shop⟧
+  ⟦key|template⟧:
+    ⟦key|metadata⟧:
+      ⟦key|labels⟧:
+        ⟦key|app.kubernetes.io/part-of⟧: ⟦str|shop⟧
+    ⟦key|spec⟧:
+      ⟦key|containers⟧:
+      - ⟦key|args⟧:
+        - ⟦str|--listen=:8080⟧
+        - ⟦str|--debug=false⟧
+        ⟦key|envFrom⟧:
+        - ⟦key|configMapRef⟧:
+            ⟦key|name⟧: ⟦str|prod-settings-cbkf9mmm99⟧
+        ⟦key|image⟧: ⟦str|ghcr.io/example/api:v2.3.1@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef⟧
+        ⟦key|name⟧: ⟦str|api⟧
